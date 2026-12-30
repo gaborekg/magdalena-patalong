@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Über mich — Magdalena Patalong - Gemeinsam Wirken</title>
+  <meta property="og:site_name" content="Magdalena Patalong - Gemeinsam Wirken">
+  <meta property="og:title" content="Über mich — Magdalena Patalong - Gemeinsam Wirken">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <a class="brand" href="index.html">Magdalena Patalong - Gemeinsam Wirken</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen">
+      <span></span><span></span>
+    </button>
+    <nav class="site-nav" id="menu" aria-label="Hauptmenü">
+        <a href="index.html">Home</a>
+        <a href="angebot.html">Angebot</a>
+        <a href="uber-mich.html" aria-current="page">Über mich</a>
+        <a href="kontakt.html">Kontakt</a>
+    </nav>
+  </header>
+
+  <main id="inhalt">
+    <section class="about-hero dark curve-white">
+      <div class="grid">
+        <div class="text">
+          <h2><strong>Über mich</strong></h2>
+          <p>Als Teamentwicklerin und Trainerin für gemeinwohlorientierte Organisationen bringe ich über 10 Jahre Erfahrung in der Zusammenarbeit mit gemeinnützigen Organisationen, Unternehmen und Einrichtungen mit – sowohl als Führungskraft und Mitarbeiterin als auch als Fördermittelgeberin. In meiner Zeit als Referentin für ein zivilgesellschaftliches Förderprogramm im Auswärtigen Amt habe ich Organisationen aktiv begleitet und unterstützt.</p>
+          <p>Ich habe zwei gemeinnützige Vereine mitbegründet und engagiere mich ehrenamtlich als Vorständin einer Non-Profit-Organisation, die die Zivilgesellschaft in Osteuropa und dem Südkaukasus stärkt. <br><br>Neben langjähriger praktischer Erfahrung in der Konzeption und Umsetzung von Workshops, Seminaren und Teamklausuren habe ich eine fundierte Ausbildung als Trainerin für Kommunikation und Verhalten am artop-Institut der Humboldt-Universität zu Berlin absolviert.</p>
+        </div>
+        <img class="round" src="images/portrait.jpg" alt="">
+      </div>
+    </section>
+
+    <section class="strengths">
+      <h2>Was mich ausmacht</h2>
+      <p>Ich bringe langjährige Erfahrung im gemeinwohlorientierten Bereich mit und begleite Teams und Führungskräfte mit einer Mischung aus Klarheit, Empathie und Flexibilität. Darüber hinaus bringe ich mit:</p>
+        <div class="accordion inset">
+          <details open>
+            <summary><p>Internationalität &amp; interkulturelle Kompetenz</p></summary>
+            <p>Ich habe nicht nur selbst im Ausland gelebt, sondern auch intensiv in internationalen und interkulturellen Teams gearbeitet. Ich weiß, wie Missverständnisse, unterschiedliche Erwartungen und Kommunikationsstile die Zusammenarbeit erschweren können – doch gerade in der Vielfalt liegt das große Potenzial. In meinen Trainings unterstütze ich Teams dabei, ein gemeinsames Verständnis zu entwickeln und ihre Vielfalt als Stärke zu nutzen. Gerne arbeite ich auch auf Englisch.</p>
+          </details>
+          <details>
+            <summary><p>Klarheit &amp; Struktur</p></summary>
+            <p>Wenn Teams oder Projekte ins Stocken geraten, helfe ich dabei, Ordnung ins Chaos zu bringen. Ich liebe es, Unübersichtliches in greifbare Schritte zu zerlegen und pragmatische und umsetzungsorientierte Lösungen zu entwickeln – damit Erkenntnisse nicht nur im Workshop bleiben, sondern auch nachhaltige Veränderung im Arbeitsalltag bewirken.</p>
+          </details>
+          <details>
+            <summary><p>Interaktivität und Praxisnähe</p></summary>
+            <p>Meine Workshops und Trainings sind keine starren Lehrveranstaltungen, sondern lebendige und offene Lernräume. Ich lege Wert darauf, dass alle aktiv einbezogen werden und direkt ins Erleben kommen. Durch gezielte Fragen, kreative Methoden und praxisnahe Übungen entstehen echte Aha-Momente – und Lösungen, die wirklich funktionieren.</p>
+          </details>
+        </div>
+    </section>
+
+    <!-- Kontaktformular: öffnet das E-Mail-Programm (siehe js/main.js) -->
+    <section class="contact dark">
+      <div class="grid">
+        <div class="contact-text">
+          <h2>Lassen Sie uns ins Gespräch kommen!</h2>
+          <p>Sie haben einen Knoten in Ihrem Team oder Projekt? Schreiben Sie mir - gemeinsam finden wir den besten Weg, wie wir diesen lösen können.</p>
+          <p>mail@magdalena-patalong.de</p>
+        </div>
+        <form class="contact-form" data-mailto="mail@magdalena-patalong.de">
+          <fieldset>
+            <legend>Name</legend>
+            <label class="small">Vorname <span>(erforderlich)</span><input type="text" name="vorname" autocomplete="given-name" required></label>
+            <label class="small">Nachname <span>(erforderlich)</span><input type="text" name="nachname" autocomplete="family-name" required></label>
+          </fieldset>
+          <label>E-Mail <span>(erforderlich)</span><input type="email" name="email" autocomplete="email" required></label>
+          <label>Nachricht <span>(erforderlich)</span><textarea name="nachricht" required></textarea></label>
+          <button class="button" type="submit">Nachricht senden</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer dark">
+    <div class="grid">
+      <div class="footer-about">
+        <h4>Magdalena Patalong</h4>
+        <p>Teamentwicklung &amp; Training für gemeinwohlorientierte Organisationen</p>
+      </div>
+      <div class="footer-contact">
+        <h4>Kontakt</h4>
+        <p>mail@magdalena-patalong.de</p>
+      </div>
+      <div class="footer-links">
+        <h4>Links</h4>
+        <p><a href="impressum.html">Impressum</a><br><a href="datenschutz.html">Datenschutz</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

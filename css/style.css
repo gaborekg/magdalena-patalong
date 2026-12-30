@@ -1,0 +1,303 @@
+/* =========================================================
+   1. Fonts (stored locally, no request to Google)
+   ========================================================= */
+@font-face { font-family: Manrope; font-weight: 500; font-display: swap; src: url(../fonts/manrope-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02FF, U+1E00-1EFF; }
+@font-face { font-family: Manrope; font-weight: 500; font-display: swap; src: url(../fonts/manrope-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: Manrope; font-weight: 700; font-display: swap; src: url(../fonts/manrope-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02FF, U+1E00-1EFF; }
+@font-face { font-family: Manrope; font-weight: 700; font-display: swap; src: url(../fonts/manrope-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url(../fonts/poppins-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02FF, U+1E00-1EFF; }
+@font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url(../fonts/poppins-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: Poppins; font-weight: 700; font-display: swap; src: url(../fonts/poppins-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02FF, U+1E00-1EFF; }
+@font-face { font-family: Poppins; font-weight: 700; font-display: swap; src: url(../fonts/poppins-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+
+/* =========================================================
+   2. Design tokens: change colours and sizes here
+   ========================================================= */
+:root {
+  --olive: #524b08;
+  --olive-light: #7b6e1e;
+  --paper: #fcfcfc;
+  --ink: #000;
+
+  --font-heading: Manrope, sans-serif;
+  --font-body: Poppins, sans-serif;
+
+  /* clamp(smallest, fluid, largest): grows with the screen */
+  --size-h1: clamp(46.38px, 38.95px + 1.906vw, 66.4px);
+  --size-h2: clamp(34.23px, 29.77px + 1.144vw, 46.24px);
+  --size-h4: clamp(22.08px, 20.59px + 0.381vw, 26.08px);
+  --size-large: clamp(20.05px, 19.06px + 0.254vw, 22.72px);
+
+  --side: 6vw;
+}
+
+/* =========================================================
+   3. Basics
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.5 var(--font-body); -webkit-font-smoothing: antialiased; }
+h1, h2, h4, blockquote { margin: 0; font-family: var(--font-heading); font-weight: 500; letter-spacing: -0.02em; }
+h1 { font-size: var(--size-h1); line-height: 1.056; }
+h2 { font-size: var(--size-h2); line-height: 1.1136; }
+h4 { font-size: var(--size-h4); line-height: 1.1712; }
+strong { font-weight: 700; }
+p { margin: 16px 0; }
+p:last-child { margin-bottom: 0; }
+.large { font-size: var(--size-large); }
+ul { margin: 16px 0; padding-left: 40px; }
+li + li { margin-top: 8px; }
+li::marker { font-size: 0.75em; }
+a { color: inherit; text-underline-offset: 3px; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+section { position: relative; padding: 56px var(--side); }
+.dark { background: var(--olive); color: var(--paper); }
+.round { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.photo { width: 100%; height: 374px; object-fit: cover; border-radius: 40px; }
+
+.button {
+  display: inline-block; padding: 16px 20.8px; border: 1px solid currentColor;
+  background: none; color: inherit; font: inherit; line-height: 25px; text-align: center;
+  text-decoration: none; cursor: pointer; transition: background-color .2s, color .2s;
+}
+section:not(.dark) .button { color: var(--olive); }
+section:not(.dark) .button:hover { background: var(--olive); color: var(--paper); }
+.dark .button:hover { background: var(--paper); color: var(--ink); }
+.button.wide { min-width: 210px; }
+
+.skip-link { position: absolute; left: -9999px; z-index: 20; padding: 16px 20px; background: var(--olive); color: var(--paper); }
+.skip-link:focus { left: 16px; top: 16px; }
+
+/* Curved bottom edge: a small shape in the colour of the NEXT section */
+.curve-white::after, .curve-dark::after {
+  content: ""; position: absolute; inset: auto 0 -1px; height: calc(2vw + 1px);
+  background: center / 100% 100% no-repeat;
+}
+.curve-white::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fcfcfc' d='M0 0C0 0 25 100 50 100S100 0 100 0V100H0Z'/%3E%3C/svg%3E"); }
+.curve-dark::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='%23524b08' d='M0 0C0 0 25 100 50 100S100 0 100 0V100H0Z'/%3E%3C/svg%3E"); }
+
+/* =========================================================
+   4. Header and menu (mobile first)
+   ========================================================= */
+.site-header { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 85px; padding: 0 var(--side); background: var(--olive-light); color: #fff; }
+.brand { z-index: 11; max-width: 250px; font: 500 16px/1.2 var(--font-heading); letter-spacing: -0.02em; text-decoration: none; }
+.menu-button { z-index: 11; width: 47px; height: 44px; padding: 0 6px; border: 0; background: none; color: inherit; cursor: pointer; }
+.menu-button span { display: block; height: 1px; margin: 10px 0; background: currentColor; transition: transform .2s; }
+.site-nav { position: fixed; inset: 0; z-index: 10; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 23px; background: #fff; color: #000; font-size: 33px; line-height: 1; }
+.site-nav a { text-decoration: none; }
+.menu-open { overflow: hidden; }
+.menu-open .site-header { color: #000; }
+.menu-open .site-nav { display: flex; }
+.menu-open .menu-button span:first-child { transform: translateY(5.5px) rotate(45deg); }
+.menu-open .menu-button span:last-child { transform: translateY(-5.5px) rotate(-45deg); }
+
+/* =========================================================
+   5. Accordion (built with the native <details> element)
+   ========================================================= */
+.accordion { border-top: 1px solid; }
+.accordion details { border-bottom: 1px solid; }
+.accordion summary { position: relative; display: flex; align-items: center; min-height: 61px; padding: 15px 50px 15px 0; cursor: pointer; list-style: none; }
+.accordion summary::-webkit-details-marker { display: none; }
+.accordion summary p { margin: 0; font-size: var(--size-large); }
+/* the plus icon: one horizontal and one vertical line */
+.accordion summary::before, .accordion summary::after { content: ""; position: absolute; top: 50%; right: 0; width: var(--plus, 14px); height: 1px; background: currentColor; transition: transform .2s; }
+.accordion summary::after { transform: rotate(90deg); }
+.accordion [open] summary::after { transform: none; }
+.accordion details > p { margin: 0 0 30px 10%; }
+.big-plus { --plus: 24px; }
+.inset details > p { width: 87.5%; margin-left: 6.4%; }
+.inset summary { min-height: 55px; padding-block: 12px; }
+.inset summary::before, .inset summary::after { height: 2px; }
+
+/* =========================================================
+   6. Home
+   ========================================================= */
+.home-hero { padding: 79px var(--side) 88px; }
+.home-hero .round { object-position: 45.5% 50%; margin-bottom: 61px; }
+.home-hero .large { margin: 11px 0 28px; }
+.home-hero .button { margin-left: 45px; }
+.home-offer .photo { height: 409px; margin-bottom: 46px; object-position: 43.9% 50%; }
+.home-offer p { margin: 32px 0 12px; }
+.home-offer .accordion details > p { margin: 0 0 30px 10%; }
+.home-offer .accordion summary { min-height: 61px; padding-block: 20px; }
+.home-offer .button { margin-top: 46px; }
+.clients { padding: 18px var(--side) 53px; text-align: center; }
+.clients h2 { font-weight: 700; }
+.logos { display: flex; flex-direction: column; align-items: center; gap: 37px; margin-top: 61px; }
+.logos img { width: 166px; }
+.logos .logo-bunt { order: 1; margin-top: -17px; }
+.logos .logo-bunt img { width: 90px; }
+.quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 59px 10px; padding: 112px var(--side) 20px; }
+.slides { display: grid; grid-column: 1 / -1; }
+.slide { grid-area: 1 / 1; align-self: center; margin: 0; visibility: hidden; opacity: 0; transition: opacity .4s; }
+.slide.is-active { visibility: visible; opacity: 1; }
+.slide blockquote { font-size: clamp(18.03px, 17.53px + 0.127vw, 19.36px); line-height: 1.1136; }
+.slide figcaption { margin-top: 34px; font-size: 14.5px; }
+.arrow { grid-row: 2; justify-self: start; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: rgb(82 75 8 / .7); color: #fff; cursor: pointer; }
+.arrow:hover { background: var(--olive); }
+.arrow.prev { justify-self: end; }
+.arrow.next svg { transform: scaleX(-1); }
+.arrow svg { display: block; width: 60%; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+/* =========================================================
+   7. Contact form
+   ========================================================= */
+.contact { padding: 63px var(--side) 91px; }
+.contact-text p:first-of-type { margin-top: 29px; }
+.contact-form { margin-top: 11px; }
+.contact-form fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; margin: 0; padding: 0; border: 0; }
+.contact-form legend { padding: 0; }
+.contact-form label { display: block; margin-bottom: 20px; line-height: 28px; }
+.contact-form label span { margin-left: 4px; font-size: 14px; opacity: .7; }
+.contact-form .small { font-size: 14px; line-height: 21.5px; }
+.contact-form .small span { display: block; margin: 0; }
+.contact-form input, .contact-form textarea { display: block; width: 100%; height: 35px; padding: 5px 0; border: 0; border-bottom: 1px solid rgb(252 252 252 / .6); border-radius: 0; background: none; color: inherit; font: 16px/1.5 var(--font-body); }
+.contact-form textarea { height: 100px; resize: vertical; }
+
+/* =========================================================
+   8. Angebot
+   ========================================================= */
+.offer-hero { padding: 28px var(--side) 70px; }
+.offer-hero .large { margin: 56px 0 0; }
+.topic { padding: 28px var(--side) 63px; }
+.topic h2 { margin: 20px 0; }
+.team h2 { margin: 39px 0; }
+.topic .text > :not(h2) { margin-right: 44px; }
+.feedback { padding-bottom: 46px; }
+.process { padding: 28px var(--side) 62px; }
+.process h2 { margin-bottom: 47px; }
+.good-to-know { padding: 28px var(--side) 71px; }
+.good-to-know p { margin: 32px 0 0; }
+
+/* =========================================================
+   9. Über mich, Kontakt, Impressum, Datenschutz
+   ========================================================= */
+.about-hero { padding: 35px var(--side) 76px; }
+.about-hero h2 { margin-bottom: 32px; }
+.about-hero .round { margin-top: 44px; }
+.strengths > p { margin: 32px 0 56px; }
+.contact-page { padding: 56px var(--side) 99px; }
+.contact-page h2 { margin-bottom: 32px; }
+.contact-page .round { width: 199px; margin: 15px auto 46px; }
+.contact-page .booking .button { margin-top: 11px; }
+.linkedin { display: block; width: 20px; height: 20px; margin-top: 11px; }
+.linkedin svg { display: block; }
+.contact-page .details p:last-of-type { margin-bottom: 0; }
+.contact-page .booking p { margin: 0; }
+.legal { background: #fff; }
+.legal h1 { margin-bottom: 44px; color: var(--olive); font-size: var(--size-h4); line-height: 1.1712; text-align: center; }
+.legal p { overflow-wrap: anywhere; white-space: pre-wrap; }
+.legal p:empty { min-height: 24px; }
+.impressum { text-align: center; }
+
+.site-footer { padding: 24px var(--side) 58px; }
+.site-footer h4 { margin: 24px 0 22px; }
+.site-footer .footer-about h4 { margin-top: 0; }
+.site-footer p { margin: 0; }
+
+/* Soft fade-in while scrolling (class is set by main.js) */
+.fade { opacity: 0; transition: opacity .9s ease; }
+.fade.is-visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .fade { opacity: 1; } }
+
+/* =========================================================
+   10. Desktop: from 768px the layout uses a 24-column grid
+   ========================================================= */
+@media (min-width: 768px) {
+  :root { --side: 4vw; }
+  .grid { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); column-gap: 11px; align-items: start; }
+
+  .site-header { min-height: 58px; gap: 24px; }
+  .brand { max-width: none; font-size: clamp(16px, 1.7vw, 24.4px); }
+  .menu-button { display: none; }
+  .site-nav { position: static; display: flex; flex-direction: row; gap: clamp(20px, 5vw, 72px); background: none; color: inherit; font-size: 16px; line-height: 24px; }
+  .site-nav a { padding: 1.6px 0; border-bottom: 1px solid transparent; white-space: nowrap; }
+  .site-nav a:hover, .site-nav [aria-current] { border-color: currentColor; }
+
+  .photo, .round { margin: 0 !important; }
+  .accordion summary { min-height: 66px; }
+
+  .home-hero { padding: 69px var(--side) 97px; }
+  .home-hero .round { grid-column: 1 / span 12; }
+  .home-hero .text { grid-column: 14 / span 10; padding-top: 18px; }
+  .home-hero .large { margin: 18px 0 57px; }
+  .home-hero .button { margin-left: 0; }
+
+  .home-offer { padding: 95px var(--side) 134px; }
+  .home-offer .photo { grid-area: 1 / 14 / auto / span 11; height: 621px; }
+  .home-offer .text { grid-area: 1 / 1 / auto / span 9; }
+  .home-offer p { margin: 27px 0 38px; }
+  .home-offer .accordion summary { min-height: 66px; padding-block: 15px; }
+  .home-offer .button { margin-top: 35px; padding-block: 20.5px; min-width: 212px; }
+
+  .clients { padding: 72px var(--side) 71px; }
+  .logos { flex-direction: row; justify-content: space-between; gap: 4.5vw; margin: 26px 4.2% 0; }
+  .logos img { width: 100%; }
+  .logos a { position: relative; top: 20px; flex: 212 1 0; }
+  .logos .logo-bunt { top: 0; order: 0; flex-grow: 103; margin: 0; }
+  .logos .logo-bunt img { width: 100%; }
+
+  .quotes { display: block; padding: 86px 28% 103px; }
+  .slide figcaption { margin-top: 64px; font-size: 14.27px; }
+  .arrow { position: absolute; top: calc(50% - 30px); width: 60px; height: 60px; }
+  .arrow.prev { left: 3vw; }
+  .arrow.next { right: 3vw; }
+
+  .contact { padding: 87px var(--side) 71px; }
+  .contact-text { grid-column: 1 / span 9; }
+  .contact-text p:first-of-type { margin-top: 15px; }
+  .contact-form { grid-column: 14 / span 11; margin: 0; }
+  .contact-form .small { line-height: 27.5px; }
+  .contact-form .small span { display: inline; margin-left: 4px; }
+  .contact-form legend { margin-bottom: 4px; }
+
+  .offer-hero { padding: 127px var(--side) 76px; }
+  .offer-hero h1 { grid-column: 1 / span 11; }
+  .offer-hero .large { grid-column: 14 / span 11; margin: 0; }
+
+  .topic { padding: 48px var(--side); }
+  .topic h2, .team h2 { margin: 0 0 52px; }
+  .team h2 { margin-block: 8px 58px; }
+  .topic .text > :not(h2) { margin-right: 0; }
+  .topic .photo { grid-area: 1 / 1 / auto / span 11; height: 658px; }
+  .topic .text { grid-area: 1 / 14 / auto / span 11; }
+  .image-right .photo { grid-column: 14 / span 11; }
+  .image-right .text { grid-column: 1 / span 11; }
+  .team .photo { height: 621px; }
+  .leadership { padding-bottom: 166px; }
+  .feedback { padding: 87px var(--side) 166px; }
+  .process { padding: 48px var(--side) 83px; }
+  .process h2 { grid-column: 1 / span 12; margin: 0; }
+  .process .accordion { grid-column: 14 / span 11; }
+  .good-to-know { padding: 87px var(--side) 143px; }
+  .good-to-know h2 { grid-column: 1 / span 10; }
+  .good-to-know p { grid-column: 14 / span 8; margin: 0; }
+
+  .about-hero { padding: 79px var(--side) 107px; }
+  .about-hero .round { grid-area: 1 / 1 / auto / span 10; width: 99.2%; }
+  .about-hero .text { grid-area: 1 / 14 / auto / span 11; padding-top: 8px; }
+  .about-hero h2 { margin-bottom: 19px; }
+  .strengths { padding: 95px var(--side) 187px; }
+  .strengths > p { margin: 27px 0 31px; }
+  .inset summary { min-height: 59px; }
+  .inset details > p { width: 70%; margin-left: 15%; }
+
+  .contact-page { padding: 95px 11.6% 163px 14.6%; }
+  .contact-grid { display: grid; grid-template-columns: 463fr 546fr; column-gap: 5%; }
+  .contact-page .round { grid-area: 1 / 1 / span 2 / auto; width: 100%; }
+  .contact-page .details, .contact-page .booking { grid-column: 2; }
+  .contact-page .linkedin { margin: 17px 0 19px; }
+  .contact-page .booking p { max-width: 490px; }
+  .contact-page .booking .button { margin-top: 23px; padding-block: 20.5px; min-width: 267px; }
+
+  .legal { padding: 95px 23.3%; }
+  .impressum { padding-inline: 27.2%; }
+  .legal h1 { margin-bottom: 50px; }
+
+  .site-footer { padding: 28px var(--side) 66px; }
+  .site-footer h4 { margin: 0 0 28px; }
+  .footer-about { grid-column: 1 / span 10; }
+  .footer-contact { grid-column: 14 / span 5; margin-left: -6px; }
+  .footer-links { grid-column: 22 / span 3; margin-left: -10px; }
+}
